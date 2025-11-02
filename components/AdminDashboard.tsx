@@ -1,21 +1,20 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from 'react';
+import { createProject, deleteProject, getAllProjects, updateProject } from '@/app/actions';
+import { useTheme } from '@/context/ThemeContext';
 import {
+  BarChart3,
+  Edit,
+  FolderOpen,
+  Loader2,
   Plus,
   Trash2,
-  Edit,
-  BarChart3,
-  FolderOpen,
-  Users,
-  LogOut,
   Upload,
-  X,
-  Loader2,
+  Users,
+  X
 } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
-import { createProject, deleteProject, getAllProjects, updateProject } from '@/app/actions';
 import { useRouter } from 'next/navigation';
+import React, { useCallback, useEffect, useState } from 'react';
 
 // === Types ===
 interface Project {
@@ -447,7 +446,7 @@ const AdminDashboard: React.FC = () => {
                 </h3>
                 <button
                   onClick={closeModal}
-                  className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors ${theme === 'light'
+                  className={`cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg transition-colors ${theme === 'light'
                     ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                     }`}

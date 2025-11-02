@@ -3,6 +3,8 @@ import React from 'react';
 import { Menu, X, Sun, Moon, MessageCircle } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { BsWhatsapp } from 'react-icons/bs';
+import Image from 'next/image';
+import Link from 'next/link';
 
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
@@ -34,12 +36,10 @@ const Navbar = () => {
           <div className="flex h-20 items-center justify-between">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#f97316] to-[#ea580c] shadow-lg">
-                <span className="text-xl font-bold text-white">O</span>
-              </div>
-              <h1 className={`text-xl font-bold sm:text-2xl ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+              <Image src="/logo.jpg" alt="logo" width={500} height={500} className='w-[70px] object-cover z-50' />
+              <Link href="/" className={`text-xl font-bold sm:text-2xl ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                 Orange <span className="text-[#f97316]">Sign</span>
-              </h1>
+              </Link>
             </div>
 
             {/* Desktop Navigation */}

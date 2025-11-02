@@ -14,6 +14,7 @@ import {
 import { useTheme } from '@/context/ThemeContext';
 import Link from 'next/link';
 import { BsWhatsapp } from 'react-icons/bs';
+import Image from 'next/image';
 
 const Footer = () => {
   const { theme } = useTheme();
@@ -54,10 +55,8 @@ const Footer = () => {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#f97316] to-[#ea580c]">
-                <span className="text-xl font-bold text-white">O</span>
-              </div>
+            <div className="flex items-center gap-4">
+              <Image src="/logo.jpg" alt="logo" width={500} height={500} className='w-[70px] object-cover z-50 rounded-lg' />
               <h3 className="text-2xl font-bold text-white">
                 Orange <span className="text-[#f97316]">Sign</span>
               </h3>

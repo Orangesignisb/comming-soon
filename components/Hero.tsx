@@ -10,11 +10,11 @@ const Hero = () => {
         <Image
           width={1920}
           height={1080}
-          src="/hero-bg.png"
+          src="/banner.jpg"
           alt="Hero Background"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/60" />
       </div>
 
       {/* Content Container */}
