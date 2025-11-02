@@ -1,46 +1,59 @@
-"use client"
+"use client";
 import { useTheme } from '@/context/ThemeContext';
-import { ArrowRight, Film, Lightbulb, Maximize2, Package, PenTool, Printer } from 'lucide-react';
+import { ArrowRight, Printer, Shirt, Stamp, Pen, Key, ClipboardList, Package, Lightbulb } from 'lucide-react';
+import Link from 'next/link';
 
 const Services = () => {
   const { theme } = useTheme();
 
   const services = [
     {
-      icon: Lightbulb,
-      title: 'LED Signage',
-      description: 'Premium LED channel letters and illuminated signs that make your brand shine day and night.',
+      icon: Printer,
+      title: 'Offset Printing',
+      description: 'High-quality bulk printing for brochures, flyers, business cards, and marketing materials.',
       color: 'from-orange-500 to-red-500'
     },
     {
-      icon: Printer,
-      title: 'Panaflex Printing',
-      description: 'High-quality panaflex banners and outdoor advertising materials built to withstand the elements.',
+      icon: Shirt,
+      title: 'T-shirt & Cup Printing',
+      description: 'Custom screen printing, DTG, and sublimation on apparel, mugs, and promotional items.',
       color: 'from-blue-500 to-cyan-500'
     },
     {
-      icon: Maximize2,
-      title: 'Large Format Print',
-      description: 'Eye-catching billboards and mega-sized prints for maximum visibility and impact.',
+      icon: Stamp,
+      title: 'Stamps',
+      description: 'Custom rubber stamps, self-inking stamps, and pre-inked stamps for office and personal use.',
       color: 'from-purple-500 to-pink-500'
     },
     {
-      icon: Package,
-      title: 'Shop Signage',
-      description: 'Complete storefront solutions including fascia boards, 3D letters, and promotional displays.',
+      icon: Pen,
+      title: 'Pens',
+      description: 'Branded promotional pens with logo printing — ballpoint, gel, metal, and eco-friendly options.',
       color: 'from-green-500 to-emerald-500'
     },
     {
-      icon: PenTool,
-      title: 'Vehicle Branding',
-      description: 'Transform your fleet into moving billboards with professional vehicle wraps and decals.',
+      icon: Key,
+      title: 'Keychains',
+      description: 'Custom acrylic, metal, and PVC keychains with logo engraving and full-color printing.',
       color: 'from-yellow-500 to-orange-500'
     },
     {
-      icon: Film,
-      title: 'Digital Printing',
-      description: 'Modern digital solutions for posters, standees, banners, and all promotional materials.',
+      icon: ClipboardList,
+      title: 'Office Stationery',
+      description: 'Complete office branding: letterheads, envelopes, notepads, folders, and desk accessories.',
       color: 'from-indigo-500 to-blue-500'
+    },
+    {
+      icon: Lightbulb,
+      title: '3D Sign Board & Wall Logo',
+      description: 'Premium 3D acrylic letters, stainless steel signage, and illuminated wall logos for branding.',
+      color: 'from-pink-500 to-rose-500'
+    },
+    {
+      icon: Package,
+      title: 'All Gift Items',
+      description: 'Personalized corporate gifts, trophies, plaques, diaries, and premium gift sets.',
+      color: 'from-teal-500 to-emerald-500'
     }
   ];
 
@@ -56,7 +69,7 @@ const Services = () => {
             <span className="text-[#f97316]">Services</span>
           </h2>
           <p className={`mx-auto mt-4 max-w-2xl text-base sm:text-lg ${theme === 'light' ? 'text-slate-600' : 'text-slate-300'}`}>
-            Comprehensive printing and signage solutions tailored to your business needs
+            Comprehensive printing and branding solutions for businesses and individuals
           </p>
         </div>
 
@@ -73,7 +86,9 @@ const Services = () => {
                   }`}
               >
                 {/* Gradient Background Effect */}
-                <div className={`absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br ${service.color} opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-20`} />
+                <div
+                  className={`absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br ${service.color} opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-20`}
+                />
 
                 {/* Icon Container */}
                 <div className="relative mb-6">
@@ -92,10 +107,10 @@ const Services = () => {
                   </p>
 
                   {/* Learn More Link */}
-                  <button className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#f97316] transition-all duration-300 hover:gap-3 sm:text-base cursor-pointer">
+                  <Link href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#f97316] transition-all duration-300 hover:gap-3 sm:text-base cursor-pointer">
                     Learn More
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
                 </div>
 
                 {/* Hover Border Effect */}
@@ -109,9 +124,9 @@ const Services = () => {
         <div className="mt-12 text-center lg:mt-16">
           <p className={`text-base sm:text-lg ${theme === 'light' ? 'text-slate-600' : 'text-slate-300'}`}>
             Need a custom solution?{' '}
-            <button className="font-semibold text-[#f97316] underline decoration-2 underline-offset-4 transition-colors hover:text-[#ea580c] cursor-pointer">
+            <Link href="#contact" className="font-semibold text-[#f97316] underline decoration-2 underline-offset-4 transition-colors hover:text-[#ea580c] cursor-pointer">
               Contact us today
-            </button>
+            </Link>
           </p>
         </div>
       </div>

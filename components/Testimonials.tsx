@@ -1,6 +1,7 @@
 "use client"
 import { Star, Quote, ArrowRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import Link from 'next/link';
 
 const Testimonials = () => {
   const { theme } = useTheme();
@@ -137,7 +138,8 @@ const Testimonials = () => {
 
         {/* View More Button */}
         <div className="mt-12 text-center lg:mt-16">
-          <button
+          <Link href="https://maps.app.goo.gl/4TeR7YqLBsXFtbCE6"
+            target="_blank"
             className={`group inline-flex items-center gap-2 rounded-lg border-2 px-8 py-3.5 text-base font-semibold transition-all duration-300 cursor-pointer ${theme === 'light'
               ? 'border-slate-300 text-slate-900 hover:border-[#f97316] hover:bg-[#f97316] hover:text-white'
               : 'border-slate-700 text-white hover:border-[#f97316] hover:bg-[#f97316]'
@@ -145,7 +147,7 @@ const Testimonials = () => {
           >
             View More Reviews
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+          </Link>
         </div>
 
         {/* Trust Badges */}

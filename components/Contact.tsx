@@ -9,55 +9,37 @@ const Contact = () => {
     name: '',
     email: '',
     phone: '',
-    service: '',
     message: ''
   });
 
-
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Thank you! We will get back to you soon.');
-  };
-
   const contactInfo = [
     {
       icon: MapPin,
       title: 'Visit Us',
-      details: ['Orange Sign Studio', 'Blue Area, Islamabad', 'Pakistan'],
+      details: ['Shop No.11, Orange Sign', 'Capital Plaza, G-11 Markaz', 'Islamabad, 44000, Pakistan'],
     },
     {
       icon: Phone,
       title: 'Call Us',
-      details: ['+92 300 1234567', '+92 51 1234567', 'Mon-Sat: 9AM-8PM'],
+      details: ['+92 302 2360007', 'Mon-Sat: 9AM-8PM'],
     },
     {
       icon: Mail,
       title: 'Email Us',
-      details: ['info@orangesign.pk', 'sales@orangesign.pk', 'Quick Response 24/7'],
+      details: ['orangesign1998@gmail.com', 'Quick Response 24/7'],
     },
     {
       icon: Clock,
       title: 'Working Hours',
       details: ['Monday - Saturday', '9:00 AM - 8:00 PM', 'Sunday: Closed'],
     }
-  ];
-
-  const services = [
-    'LED Signage',
-    'Panaflex Printing',
-    'Large Format Print',
-    'Shop Signage',
-    'Vehicle Branding',
-    'Digital Printing'
   ];
 
   return (
@@ -88,7 +70,7 @@ const Contact = () => {
                   : 'border-slate-800 bg-slate-900 hover:border-[#f97316]/30'
                   }`}
               >
-                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary`}>
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#f97316]">
                   <Icon className="h-7 w-7 text-white" />
                 </div>
                 <h3 className={`mt-4 text-lg font-semibold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
@@ -124,7 +106,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="space-y-5">
+            <form action="https://formsubmit.co/orangesign1998@gmail.com" method="POST" className="space-y-5">
               {/* Name Input */}
               <div>
                 <label className={`mb-2 block text-sm font-medium ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
@@ -136,6 +118,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="John Doe"
+                  required
                   className={`w-full rounded-lg border px-4 py-3 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316] ${theme === 'light'
                     ? 'border-neutral-300 bg-white text-slate-900 placeholder-slate-400'
                     : 'border-slate-700 bg-slate-800 text-white placeholder-slate-500'
@@ -155,6 +138,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="john@example.com"
+                    required
                     className={`w-full rounded-lg border px-4 py-3 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316] ${theme === 'light'
                       ? 'border-neutral-300 bg-white text-slate-900 placeholder-slate-400'
                       : 'border-slate-700 bg-slate-800 text-white placeholder-slate-500'
@@ -171,35 +155,13 @@ const Contact = () => {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+92 300 1234567"
+                    required
                     className={`w-full rounded-lg border px-4 py-3 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316] ${theme === 'light'
                       ? 'border-neutral-300 bg-white text-slate-900 placeholder-slate-400'
                       : 'border-slate-700 bg-slate-800 text-white placeholder-slate-500'
                       }`}
                   />
                 </div>
-              </div>
-
-              {/* Service Selection */}
-              <div>
-                <label className={`mb-2 block text-sm font-medium ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
-                  Service Interested In *
-                </label>
-                <select
-                  name="service"
-                  value={formData.service}
-                  onChange={handleChange}
-                  className={`w-full rounded-lg border px-4 py-3 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316] ${theme === 'light'
-                    ? 'border-neutral-300 bg-white text-slate-900'
-                    : 'border-slate-700 bg-slate-800 text-white'
-                    }`}
-                >
-                  <option value="">Select a service</option>
-                  {services.map((service, idx) => (
-                    <option key={idx} value={service}>
-                      {service}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               {/* Message */}
@@ -213,6 +175,7 @@ const Contact = () => {
                   onChange={handleChange}
                   rows={4}
                   placeholder="Tell us about your project..."
+                  required
                   className={`w-full resize-none rounded-lg border px-4 py-3 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316] ${theme === 'light'
                     ? 'border-neutral-300 bg-white text-slate-900 placeholder-slate-400'
                     : 'border-slate-700 bg-slate-800 text-white placeholder-slate-500'
@@ -222,22 +185,27 @@ const Contact = () => {
 
               {/* Submit Button */}
               <button
-                onClick={handleSubmit}
+                type="submit"
                 className="group flex w-full items-center justify-center gap-2 rounded-lg bg-[#f97316] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:bg-[#ea580c] hover:shadow-xl hover:shadow-orange-500/40 cursor-pointer"
               >
                 Send Message
                 <Send className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
-            </div>
+            </form>
 
             {/* WhatsApp Quick Contact */}
             <div className="mt-6 text-center">
               <p className={`text-sm flex items-center justify-center gap-2 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                 Or reach us instantly via{' '}
-                <button className="inline-flex items-center gap-1 font-semibold text-[#25D366] hover:underline cursor-pointer">
+                <a
+                  href="https://wa.me/923022360007"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#25D366] hover:underline cursor-pointer"
+                >
                   <MessageSquare className="h-4 w-4" />
                   WhatsApp
-                </button>
+                </a>
               </p>
             </div>
           </div>
@@ -251,7 +219,7 @@ const Contact = () => {
           >
             <div className="relative h-full min-h-[500px]">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26554.722591219936!2d73.05632197910156!3d33.71070179999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3bdb02b6!2sBlue%20Area%2C%20Islamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1699999999999!5m2!1sen!2s"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5603.872879790795!2d72.99700287836937!3d33.66869659373371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df97fc97615577%3A0xd7f57ccd75b4287f!2sOrange%20Sign%20PanaFlex!5e0!3m2!1sen!2s!4v1762073468891!5m2!1sen!2s"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -259,7 +227,7 @@ const Contact = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0"
-                title="Orange Sign Location"
+                title="Orange Sign Location - Capital Plaza, G-11 Markaz"
               />
             </div>
           </div>
@@ -277,17 +245,23 @@ const Contact = () => {
             Join over 5,000 satisfied clients who trust Orange Sign for their branding needs
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <button className="flex items-center gap-2 rounded-lg bg-[#f97316] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:bg-[#ea580c] cursor-pointer">
+            <a
+              href="tel:+923022360007"
+              className="flex items-center gap-2 rounded-lg bg-[#f97316] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:bg-[#ea580c] cursor-pointer"
+            >
               <Phone className="h-5 w-5" />
               Call Now
-            </button>
-            <button className={`flex items-center gap-2 rounded-lg border-2 px-8 py-3.5 text-base font-semibold transition-all duration-300 cursor-pointer ${theme === 'light'
-              ? 'border-slate-300 text-slate-900 hover:border-[#f97316] hover:bg-[#f97316] hover:text-white'
-              : 'border-slate-700 text-white hover:border-[#f97316] hover:bg-[#f97316]'
-              }`}>
+            </a>
+            <a
+              href="mailto:orangesign1998@gmail.com"
+              className={`flex items-center gap-2 rounded-lg border-2 px-8 py-3.5 text-base font-semibold transition-all duration-300 cursor-pointer ${theme === 'light'
+                ? 'border-slate-300 text-slate-900 hover:border-[#f97316] hover:bg-[#f97316] hover:text-white'
+                : 'border-slate-700 text-white hover:border-[#f97316] hover:bg-[#f97316]'
+                }`}
+            >
               <Mail className="h-5 w-5" />
               Email Us
-            </button>
+            </a>
           </div>
         </div>
       </div>

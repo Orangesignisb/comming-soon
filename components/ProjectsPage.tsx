@@ -2,6 +2,7 @@
 
 import { getAllProjects } from "@/app/actions";
 import { useTheme } from "@/context/ThemeContext";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 interface Project {
@@ -104,8 +105,7 @@ const ProjectsPage = () => {
               className={`mx-auto mt-4 max-w-2xl text-base sm:text-lg ${theme === "light" ? "text-slate-600" : "text-slate-300"
                 }`}
             >
-              Explore every project we’ve delivered across Pakistan – from LED
-              signage to vehicle branding.
+              {"Explore every project we've delivered across Pakistan."}
             </p>
 
             <div className="mt-6 flex items-center justify-center gap-8">
@@ -240,9 +240,11 @@ const ProjectsPage = () => {
             Let’s create something amazing together. Contact us today for a
             free consultation.
           </p>
-          <button className="mt-8 rounded-lg bg-[#f97316] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:bg-[#ea580c] hover:shadow-xl hover:shadow-orange-500/40 cursor-pointer">
-            Contact Us
-          </button>
+          <div className="mt-8">
+            <Link href="/#contact" className="rounded-lg bg-[#f97316] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:bg-[#ea580c] hover:shadow-xl hover:shadow-orange-500/40 cursor-pointer">
+              Contact Us
+            </Link>
+          </div>
         </div>
       </div>
     </div>

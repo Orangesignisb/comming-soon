@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { createProject, deleteProject, getAllProjects, updateProject } from '@/app/actions';
+import { useRouter } from 'next/navigation';
 
 // === Types ===
 interface Project {
@@ -40,6 +41,13 @@ interface Stat {
 }
 
 type ModalMode = 'create' | 'edit' | null;
+
+const getCookie = (name: string): string | null => {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop()?.split(';').shift() || null;
+  return null;
+};
 
 // === Skeleton Loader Component ===
 const ProjectSkeleton = () => (
@@ -82,6 +90,7 @@ const AdminDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
+  const router = useRouter()
 
   // Form state
   const [formData, setFormData] = useState<ProjectFormData>({
@@ -92,22 +101,44 @@ const AdminDashboard: React.FC = () => {
   const [imagePreview, setImagePreview] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Fetch projects
   useEffect(() => {
-    const fetchProjects = async () => {
-      setLoading(true);
-      try {
-        const res = await getAllProjects();
-        setProjects(res?.data || []);
-      } catch (error) {
-        console.error("Failed to fetch projects:", error);
-        alert("Failed to load projects");
-      } finally {
-        setLoading(false);
+    const isLoggedIn = getCookie('admin_logged_in') === 'true';
+
+    if (!isLoggedIn) {
+      router.replace('/admin-login');
+      return;
+    }
+
+    // Optional: Check expiration manually (since `expires` is set, browser handles it)
+    // But we can add extra safety
+    const cookieStr = document.cookie;
+    const match = cookieStr.match(/admin_logged_in=true; expires=([^;]+)/);
+    if (match) {
+      const expiry = new Date(match[1]);
+      if (expiry < new Date()) {
+        document.cookie = 'admin_logged_in=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        router.replace('/admin-login');
+        return;
       }
-    };
+    }
+
+    // Proceed to load data
     fetchProjects();
-  }, []);
+  }, [router]);
+
+  // Fetch projects
+  const fetchProjects = async () => {
+    setLoading(true);
+    try {
+      const res = await getAllProjects();
+      setProjects(res?.data || []);
+    } catch (error) {
+      console.error("Failed to fetch projects:", error);
+      alert("Failed to load projects");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Reset form when modal opens
   const openModal = useCallback((mode: ModalMode, project?: Project) => {

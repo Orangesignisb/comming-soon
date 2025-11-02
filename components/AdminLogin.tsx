@@ -1,15 +1,16 @@
-"use client"
+"use client";
 import React from 'react';
 import { Lock, Mail, Eye, EyeOff, LogIn } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { useRouter } from 'next/navigation';
 
 const AdminLogin = () => {
-  const { theme } = useTheme()
+  const { theme } = useTheme();
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [showPassword, setShowPassword] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
-
+  const router = useRouter()
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,9 +18,15 @@ const AdminLogin = () => {
 
     // Simulate login process
     setTimeout(() => {
-      if (email === 'admin@orangesign.pk' && password === 'admin123') {
+      if (email === 'orangesign1998@gmail.com' && password === 'orange1998') {
+        // Set cookie to expire in 24 hours
+        const expires = new Date();
+        expires.setTime(expires.getTime() + 24 * 60 * 60 * 1000); // 24 hours in ms
+
+        document.cookie = `admin_logged_in=true; expires=${expires.toUTCString()}; path=/; Secure; SameSite=Strict`;
+
         alert('Login successful! Redirecting to admin panel...');
-        // In real app: navigate to admin panel
+        router.push('/admin');
       } else {
         alert('Invalid credentials. Please try again.');
       }
@@ -57,7 +64,7 @@ const AdminLogin = () => {
           </div>
 
           {/* Login Form */}
-          <div className="mt-8 space-y-6">
+          <form onSubmit={handleLogin} className="mt-8 space-y-6">
             {/* Email Input */}
             <div>
               <label className={`mb-2 block text-sm font-medium ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
@@ -69,7 +76,8 @@ const AdminLogin = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@orangesign.pk"
+                  placeholder="orangesign1998@"
+                  required
                   className={`w-full rounded-lg border py-3 pl-10 pr-4 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316] ${theme === 'light'
                     ? 'border-neutral-300 bg-white text-slate-900 placeholder-slate-400'
                     : 'border-slate-700 bg-slate-800 text-white placeholder-slate-500'
@@ -90,6 +98,7 @@ const AdminLogin = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
+                  required
                   className={`w-full rounded-lg border py-3 pl-10 pr-12 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316] ${theme === 'light'
                     ? 'border-neutral-300 bg-white text-slate-900 placeholder-slate-400'
                     : 'border-slate-700 bg-slate-800 text-white placeholder-slate-500'
@@ -100,29 +109,16 @@ const AdminLogin = () => {
                   onClick={() => setShowPassword(!showPassword)}
                   className={`absolute right-3 top-1/2 -translate-y-1/2 ${theme === 'light' ? 'text-slate-400 hover:text-slate-600' : 'text-slate-500 hover:text-slate-300'}`}
                 >
-                  {showPassword ? <EyeOff className="h-5 w-5 cursor-pointer" /> : <Eye className="h-5 w-5 cursor-pointer" />}
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
 
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 rounded border-slate-300 text-[#f97316] focus:ring-2 focus:ring-[#f97316] cursor-pointer"
-                />
-                <span className={`cursor-pointer text-sm ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-                  Remember me
-                </span>
-              </label>
-            </div>
-
             {/* Login Button */}
             <button
-              onClick={handleLogin}
+              type="submit"
               disabled={isLoading}
-              className={`group flex w-full items-center justify-center gap-2 rounded-lg bg-[#f97316] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:bg-[#ea580c] hover:shadow-xl hover:shadow-orange-500/40 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer`}
+              className={`cursor-pointer group flex w-full items-center justify-center gap-2 rounded-lg bg-[#f97316] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:bg-[#ea580c] hover:shadow-xl hover:shadow-orange-500/40 disabled:cursor-not-allowed disabled:opacity-60`}
             >
               {isLoading ? (
                 <>
@@ -136,20 +132,7 @@ const AdminLogin = () => {
                 </>
               )}
             </button>
-          </div>
-
-          {/* Demo Credentials */}
-          <div className={`mt-6 rounded-lg border p-4 ${theme === 'light' ? 'border-orange-200 bg-orange-50' : 'border-orange-900/50 bg-orange-900/20'}`}>
-            <p className={`text-xs font-semibold ${theme === 'light' ? 'text-orange-900' : 'text-orange-300'}`}>
-              Demo Credentials:
-            </p>
-            <p className={`mt-1 text-xs ${theme === 'light' ? 'text-orange-800' : 'text-orange-400'}`}>
-              Email: admin@orangesign.pk
-            </p>
-            <p className={`text-xs ${theme === 'light' ? 'text-orange-800' : 'text-orange-400'}`}>
-              Password: admin123
-            </p>
-          </div>
+          </form>
         </div>
 
         {/* Footer */}

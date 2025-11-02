@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from 'react';
 import {
   MapPin,
@@ -10,36 +10,41 @@ import {
   Twitter,
   Linkedin,
   ArrowRight,
-  Send
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import Link from 'next/link';
+import { BsWhatsapp } from 'react-icons/bs';
 
 const Footer = () => {
   const { theme } = useTheme();
 
-  const services = [
-    'LED Signage',
-    'Panaflex Printing',
-    'Large Format Print',
-    'Shop Signage',
-    'Vehicle Branding',
-    'Digital Printing'
+  // === Updated Quick Links ===
+  const quickLinks = [
+    { name: 'Home', href: '/#' },
+    { name: 'About', href: '/#about' },
+    { name: 'Services', href: '/#services' },
+    { name: 'Projects', href: '/#projects' },
+    { name: 'Testimonials', href: '/#testimonials' },
+    { name: 'Contact', href: '/#contact' },
+    { name: 'Admin Panel', href: '/admin' },
   ];
 
-  const quickLinks = [
-    'About Us',
-    'Our Services',
-    'Portfolio',
-    'Testimonials',
-    'Contact Us',
-    'Get a Quote'
+  // === Updated Services List ===
+  const services = [
+    'Offset Printing',
+    'T-shirt & Cup Printing',
+    'Stamps',
+    'Pens',
+    'Keychains',
+    'Office Stationery',
+    '3D Sign Board & Wall Logo',
+    'All Gift Items',
   ];
 
   const socialLinks = [
-    { icon: Facebook, name: 'Facebook', color: 'hover:text-blue-500' },
-    { icon: Instagram, name: 'Instagram', color: 'hover:text-pink-500' },
-    { icon: Twitter, name: 'Twitter', color: 'hover:text-sky-500' },
-    { icon: Linkedin, name: 'LinkedIn', color: 'hover:text-blue-600' }
+    { icon: Facebook, name: 'Facebook', href: 'http://facebook.com/orangesignpvtltd/', color: 'hover:text-blue-500' },
+    { icon: Instagram, name: 'Instagram', href: '#', color: 'hover:text-pink-500' },
+    { icon: BsWhatsapp, name: 'Twitter', href: 'https://wa.me/923022360007', color: 'hover:text-[#25D366]' }
   ];
 
   return (
@@ -68,13 +73,16 @@ const Footer = () => {
                 {socialLinks.map((social, index) => {
                   const Icon = social.icon;
                   return (
-                    <button
+                    <a
                       key={index}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:bg-slate-700 cursor-pointer ${social.color}`}
                       aria-label={social.name}
                     >
                       <Icon className="h-5 w-5" />
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -88,10 +96,13 @@ const Footer = () => {
             <ul className="mt-6 space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <button className="group flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-[#f97316] cursor-pointer">
+                  <Link
+                    href={link.href}
+                    className="group flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-[#f97316]"
+                  >
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    {link}
-                  </button>
+                    {link.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -104,16 +115,19 @@ const Footer = () => {
             <ul className="mt-6 space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
-                  <button className="group flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-[#f97316] cursor-pointer">
+                  <a
+                    href="/#services"
+                    className="group flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-[#f97316]"
+                  >
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     {service}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info & Newsletter */}
+          {/* Contact Info */}
           <div>
             <h4 className="text-lg font-semibold text-white">Get In Touch</h4>
             <div className="mt-4 h-1 w-12 rounded-full bg-[#f97316]" />
@@ -123,31 +137,33 @@ const Footer = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 shrink-0 text-[#f97316]" />
                 <div>
-                  <p className="text-sm text-slate-400">Blue Area, Islamabad</p>
-                  <p className="text-sm text-slate-400">Pakistan</p>
+                  <p className="text-sm text-slate-400">Shop No.11, Orange Sign
+                    Capital Plaza,</p>
+                  <p className="text-sm text-slate-400">G-11 Markaz
+                    Islamabad, 44000, Pakistan</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-[#f97316]" />
                 <div>
-                  <p className="text-sm text-slate-400">+92 300 1234567</p>
-                  <p className="text-sm text-slate-400">+92 51 1234567</p>
+                  <p className="text-sm text-slate-400">+92 302 2360007</p>
+                  <p className="text-sm text-slate-400">Mon-Sat: 9AM-8PM</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-[#f97316]" />
                 <div>
-                  <p className="text-sm text-slate-400">info@orangesign.pk</p>
+                  <p className="text-sm text-slate-400">orangesign1998@gmail.com</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <Clock className="h-5 w-5 shrink-0 text-[#f97316]" />
                 <div>
-                  <p className="text-sm text-slate-400">Mon-Sat: 9AM-8PM</p>
-                  <p className="text-sm text-slate-400">Sunday: Closed</p>
+                  <p className="text-sm text-slate-400">Monday - Saturday</p>
+                  <p className="text-sm text-slate-400">9:00 AM - 8:00 PM</p>
                 </div>
               </div>
             </div>
@@ -163,21 +179,6 @@ const Footer = () => {
             <p className="text-center text-sm text-slate-500">
               © {new Date().getFullYear()} Orange Sign. All rights reserved.
             </p>
-
-            {/* Legal Links */}
-            <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-500">
-              <button className="transition-colors hover:text-[#f97316] cursor-pointer">
-                Privacy Policy
-              </button>
-              <span className="text-slate-700">•</span>
-              <button className="transition-colors hover:text-[#f97316] cursor-pointer">
-                Terms of Service
-              </button>
-              <span className="text-slate-700">•</span>
-              <button className="transition-colors hover:text-[#f97316] cursor-pointer">
-                Cookie Policy
-              </button>
-            </div>
           </div>
         </div>
       </div>
