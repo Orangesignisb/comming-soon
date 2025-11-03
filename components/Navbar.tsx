@@ -10,8 +10,6 @@ const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
-
-
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -61,13 +59,13 @@ const Navbar = () => {
 
             {/* Desktop Action Buttons */}
             <div className="hidden items-center gap-3 lg:flex">
-              <button
+              <Link href="https://wa.me/923022360007" target='_blank'
                 className={`flex h-11 w-11 items-center justify-center rounded-lg transition-all duration-300 hover:bg-[#25D366] hover:text-white cursor-pointer ${theme === 'light' ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300'
                   }`}
                 aria-label="WhatsApp"
               >
                 <BsWhatsapp className="h-5 w-5" />
-              </button>
+              </Link>
               <button
                 onClick={toggleTheme}
                 className={`flex h-11 w-11 items-center justify-center rounded-lg transition-all duration-300 hover:bg-[#f97316] hover:text-white cursor-pointer ${theme === 'light' ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300'

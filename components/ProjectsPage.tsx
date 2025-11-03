@@ -1,9 +1,8 @@
 "use client";
 
-import { getAllProjects } from "@/app/actions";
 import { useTheme } from "@/context/ThemeContext";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface Project {
   id: number;
@@ -13,71 +12,11 @@ interface Project {
   description: string;
 }
 
-const ProjectsPage = () => {
+const ProjectsPage = ({ initialProjects }: { initialProjects: Project[] }) => {
   const { theme } = useTheme();
 
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [projects, setProjects] = useState<Project[]>(initialProjects);
 
-  // -----------------------------------------------------------------
-  //  FETCH ALL PROJECTS (no limit)
-  // -----------------------------------------------------------------
-  useEffect(() => {
-    const fetchAll = async () => {
-      setIsLoading(true);
-      setError(null);
-      try {
-        // Pass **no argument** → backend returns every record
-        const res = await getAllProjects();
-        if (res.success !== false && Array.isArray(res.data)) {
-          setProjects(res.data);
-        } else {
-          setProjects([]);
-        }
-      } catch (err) {
-        console.error("Failed to load projects:", err);
-        setError("Something went wrong while loading the projects.");
-        setProjects([]);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchAll();
-  }, []);
-
-  // -----------------------------------------------------------------
-  //  SKELETON CARD (re-used while loading)
-  // -----------------------------------------------------------------
-  const SkeletonCard = () => {
-    const imgBg = theme === "light" ? "bg-slate-200" : "bg-slate-800";
-    const txtBg = theme === "light" ? "bg-slate-300" : "bg-slate-600";
-
-    return (
-      <div
-        className={`group relative overflow-hidden rounded-2xl ${theme === "light"
-          ? "bg-white shadow-md"
-          : "bg-slate-800 shadow-lg"
-          } animate-pulse`}
-      >
-        {/* Image placeholder */}
-        <div className="aspect-[4/3] overflow-hidden">
-          <div className={`h-full w-full ${imgBg}`} />
-        </div>
-
-        {/* Content placeholder */}
-        <div className="p-6">
-          <div className={`h-7 w-3/4 rounded ${txtBg} mb-2`} />
-          <div className={`h-5 w-full rounded ${txtBg} mb-4`} />
-          <div className="flex gap-4">
-            <div className={`h-5 w-24 rounded ${txtBg}`} />
-            <div className={`h-5 w-20 rounded ${txtBg}`} />
-          </div>
-        </div>
-      </div>
-    );
-  };
 
   // -----------------------------------------------------------------
   //  RENDER
@@ -111,7 +50,7 @@ const ProjectsPage = () => {
             <div className="mt-6 flex items-center justify-center gap-8">
               <div className="text-center">
                 <p className="text-3xl font-bold text-[#f97316]">
-                  {isLoading ? "…" : projects.length}+
+                  {projects.length}+
                 </p>
                 <p
                   className={`text-sm ${theme === "light" ? "text-slate-600" : "text-slate-400"
@@ -153,19 +92,9 @@ const ProjectsPage = () => {
 
       {/* ==================== PROJECTS GRID ==================== */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        {error && (
-          <div className="py-20 text-center">
-            <p className="text-lg text-red-600">{error}</p>
-          </div>
-        )}
 
-        {isLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <SkeletonCard key={i} />
-            ))}
-          </div>
-        ) : projects.length === 0 ? (
+
+        {projects.length === 0 ? (
           <div className="py-20 text-center">
             <p
               className={`text-lg ${theme === "light" ? "text-slate-600" : "text-slate-400"

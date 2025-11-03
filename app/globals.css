@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Default (light) color scheme */
 @theme {
   --color-bg: #ffffff;

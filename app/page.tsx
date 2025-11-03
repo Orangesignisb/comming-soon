@@ -6,15 +6,19 @@ import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
 import WhatsAppFloat from "@/components/WhatsappFloat";
+import { getAllProjects } from "./actions";
 
-export default function Home() {
+export default async function Home() {
+  const res = await getAllProjects(3); // ensure `getAllProjects` can run on server (no browser-only code)
+  const initialProjects = res?.success === false ? [] : res?.data ?? [];
+
   return (
     <div>
       <WhatsAppFloat />
       <Hero />
       <About />
       <Services />
-      <Projects />
+      <Projects initialProjects={initialProjects} />
       <Testimonials />
       <Contact />
       <Footer />

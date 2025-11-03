@@ -21,7 +21,6 @@ export const uploadImage = async (base64: string, folder = "projects") => {
 export const deleteImage = async (fileId: string) => {
   try {
     await imagekit.deleteFile(fileId);
-    console.log("Image deleted successfully");
   } catch (error) {
     console.error("Error deleting image:", error);
   }

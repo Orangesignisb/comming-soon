@@ -11,32 +11,10 @@ interface ProjectData {
   image: string;
 }
 
-const Projects = () => {
+const Projects = ({ initialProjects = [] }: { initialProjects?: ProjectData[] }) => {
   const { theme } = useTheme();
-  const [projects, setProjects] = useState<ProjectData[]>([]);
-  console.log("Projects:", projects);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      setIsLoading(true);
-      try {
-        const res = await getAllProjects(3);
-        if (res.success !== false) {
-          setProjects(res.data || []);
-        } else {
-          setProjects([]);
-        }
-      } catch (error) {
-        console.error('Failed to fetch projects:', error);
-        setProjects([]);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchProjects();
-  }, []);
+  const [projects, setProjects] = useState<ProjectData[]>(initialProjects);
+  const [isLoading, setIsLoading] = useState(false);
 
   const skeletonImageBg = theme === 'light' ? 'bg-slate-200' : 'bg-slate-800';
   const skeletonTextBg = theme === 'light' ? 'bg-slate-300' : 'bg-slate-600';
